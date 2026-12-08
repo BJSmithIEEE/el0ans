@@ -8,7 +8,7 @@ The Ansible role(nvidia) automates installation and upgrades of NVIDIA Drivers a
 
 ## Ansible Inventory Variables
 
-The following variables are **specific** to the **nvidia** role, with defaults.  Use inventory variables to override these defaults.  There is an [Example Inventory file](/el0ans/inventory_example) for the project.
+The following variables are **specific** to the **nvidia** role, with defaults.  Use inventory variables to override these defaults.  There is an [Example Inventory file](../../inventory_example) for the project.
 
 | variable | type | default | Examples | notes |
 | --------:|:----:|:---------:|:-------------:| ------------------------------------ |
