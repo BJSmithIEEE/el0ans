@@ -2,14 +2,23 @@
 
 The Ansible role(nvidia) automates installation and upgrades of NVIDIA Drivers and CUDA support on RHEL 7+.  It can even 'pin' specific Legacy Long Term Support (LTS) or other driver support on RHEL8/9.
 
-> **TIP:**  For RHEL8/9, this role is build to default to, and pin (using `dnf module`) the installation, to the latest Data Center certified Long Term Support (LTS) driver, currently R580 (CUDA 13.0).
+> **TIP:**  For RHEL8/9, this role is build to default to, and pin (using `dnf module`) the installation, to the latest Data Center certified Long Term Support (LTS) driver, currently R620[-open] (CUDA 13.5).
 
 > **WARNING:**  Under RHEL7, using YUM, it only supports installing the latest, which was the R550 driver (with CUDA 12.4).
 
+## Ansible Inventory Variables
+
+The following variables are **specific** to the **nvidia** role, with defaults.  Use inventory variables to override these defaults.  There is an [Example Inventory file](/el0ans/inventory_example) for the project.
+
+| variable | type | default | Examples | notes |
+| --------:|:----:|:---------:|:-------------:| ------------------------------------ |
+| `myGpu`  | string | *undefined* | `nvidia` | will **not** trigger GPU-specific tasks unless set |
+| `myNDvr` | string | *see notes* | `470-dkms` `580-dkms` `610-dkms` `620-open` | unless explicitly set, if `myGpu=nvidia`, uses [default nVidia driver release](./roles/nvidia/defaults/main.yaml) | 
+| `myCuda` | array[str] | *see notes* | `[ "cuda-11-4.x86_64"]` `[ "cuda-12-9.x86_64", "cuda-13-5.x86_64" ]`  | unless explicitly set, if `myGpu=nvidia`, uses [default nVidia CUDA release(s)](./roles/nvidia/defaults/main.yaml) | 
 
 ## NVIDIA Decoder Ring
 
-Only Turing and later are supported in the new 600 driver series.  This matches the requirements of the `open` driver in the prior 500 series.
+Only Turing and later are supported in the new 600 driver series (e.g., `620-open`), sans the initial R610 (`610-dkms`).  This matches the requirements of the `open` driver in the prior 500 series.
 
 ### Driver Long Term Support (LTS)
 
@@ -21,11 +30,12 @@ The following Table breaks down the Data Center certified Long Term Support (DC-
 | R396 | ~~2019 Mar~~ | 9-10 (9.2) | 7 8 | - | final 32-bit x86, 300 series and Fermi driver support |
 | Legacy **R470** | ~~2024 Sep~~ **[LTS]** | 11.x (**11.4**) | **7 8** | **Yes** | only thru **RHEL8**, last DC-LTS for **Kepler**, supports thru **Ampere** |
 | R495 | ~~2023 Jun~~ | 11.x (11.5) | **7 8** | - | final 400 series and Kepler driver support |
-| Legacy **R535** | 2026 Jun **[LTS]** | 12.x (**12.2**) | **7 8 9** | **Yes** | min **Maxwell**, min **Turing** for `open` driver |
+| Legacy **R535** | ~~2026 Jun~~ **[LTS]** | 12.x (**12.2**) | **7 8 9** | **Yes** | min **Maxwell**, min **Turing** for `open` driver |
 | R550 | ~~2025 Apr~~ | 12.x (12.4) | 7 8 9 | Yes | final **RHEL7** driver, first `open` driver to be fully functional |
-| Legacy **R580** | **2028 Jun** **[LTS]** | 13.x (**13.0**) | **8 9 10** | **Yes** | first **RHEL10** driver, final DC-LTS for **Maxwell/Pascal**
-| R595 | 2027 Mar | 13.x (13.2) | 8 9 10 | Yes | final 500 driver, final 500 series and Maxwell/Pascall driver support
-| Latest R610 | 2027 Jun | 13.x (13.3) | 8 9 10 | - | min **Turing**, solely `open` driver
+| Legacy **R580** | **2028 Jun** **[LTS]** | 13.x (**13.0**) | **8 9 10** | **Yes** | first **RHEL10** driver, final Data Center / Long Term Support (LTS) for **Maxwell/Pascal** |
+| R595 | 2027 Mar | 13.x (13.2) | 8 9 10 | Yes | final 500 series driver |
+| R610 | 2027 Jun | 13.x (13.3) | 8 9 10 | Yes | final *proprietary* driver (`610-dkms`), final **Maxwell/Pascal** support (but not DC/LTS) |
+| **R620** | **2029 Sep** **LTS** | 13.x (**13.5**) | **8 9 10** | **Yes** | min **Turing**, solely *open* driver (`620-open` only) |
 
 > **TIP:**  This is a highly modified and greatly augmented table from the official NVIDIA Data Center Documentation maintained here:  https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html
 
@@ -48,12 +58,12 @@ The following Table breaks down the RHEL releases and their NVIDIA GPU hardware 
 
 The following Table breaks down GPU-Hardware against Legacy and Latest Drivers (and CUDA releases)
 
-| **GPU** | **Codename** | **Example Product Series** | **Legacy R390 DC-LTS (CUDA 10.2)** | **Legacy R470 DC-LTS (CUDA 11.4)** | **Legacy R580 DC-LTS (CUDA 13.0)** | **Latest R610 (CUDA 13.3)** |
+| **GPU** | **Codename** | **Example Product Series** | **Legacy R390 DC-LTS (CUDA 10.2)** | **Legacy R470 DC-LTS (CUDA 11.4)** | **Legacy R580 DC-LTS (CUDA 13.0)** | **Latest R620 (CUDA 13.5)** |
 | ---:|:-------- |:----------------------:|:--------:|:--------:|:--------:|:--------:|
 | GFxxx | **Fermi** | GTX5xx, NVS3xx(some) | **min: Fermi** | -  | -  | -  |
 | GKxxx | **Kepler** | GTX6xx/7xx, Kx0xx/x1xx | supported | **min: Keper** | - | - |
-| GMxxx | **Maxwell** | GTX9xx, Kx2xx, Mx0xx, NVS5xx | supported | supported | **min: Maxwell** | - |
-| GPxxx | **Pascal** | GTX10x0, Px0xx/x2xx | **max: Pascal** | supported | supported | - |
+| GMxxx | **Maxwell** | GTX9xx, Kx2xx, Mx0xx, NVS5xx | supported | supported | **min: Maxwell** | R610-dkms only |
+| GPxxx | **Pascal** | GTX10x0, Px0xx/x2xx | **max: Pascal** | supported | supported | R610-dkms only |
 | TUxxx | **Turing** | GTX16x0, RTX20xx RTXx000 | - | supported | supported | **min: Turing** |
 | GAxxx | **Ampere** | RTX30xx, RTXAx000 | - | **max: Ampere** | supported | supported | 
 | ADxxx | **Ada** | RTX40xx, RTXx500-Ada | - | - | supported | supported | 
@@ -74,10 +84,10 @@ The Appendix of each driver README has a list of Support Hardware.
 
 Here is the README Appendix from R610 (610.43.02 shown).  It includes the direct HTML anchor links to the Legacy R580, R470 and R390 Data Center certified and Long Term Support (DC-LTS) hardware support lists.
 
- * Latest R610:  https://us.download.nvidia.com/XFree86/Linux-x86_64/610.43.02/README/supportedchips.html
- * Legacy R580 DC-LTS:  https://us.download.nvidia.com/XFree86/Linux-x86_64/610.43.02/README/supportedchips.html#legacy_580.xx
- * Legacy R470 DC-LTS:  https://us.download.nvidia.com/XFree86/Linux-x86_64/610.43.02/README/supportedchips.html#legacy_470.xx
- * Legacy R390 DC-LTS:  https://us.download.nvidia.com/XFree86/Linux-x86_64/610.43.02/README/supportedchips.html#legacy_390.xx
+ * Current R620 DC-LTS:  https://us.download.nvidia.com/XFree86/Linux-x86_64/620.85.02/README/supportedchips.html
+ * Legacy R580 DC-LTS:  https://us.download.nvidia.com/XFree86/Linux-x86_64/620.85.02/README/supportedchips.html#legacy_580.xx
+ * Legacy R470 DC-LTS:  https://us.download.nvidia.com/XFree86/Linux-x86_64/620.85.02/README/supportedchips.html#legacy_470.xx
+ * Legacy R390 DC-LTS:  https://us.download.nvidia.com/XFree86/Linux-x86_64/620.85.02/README/supportedchips.html#legacy_390.xx
  
 ### GPU Product by PCI ID
  
