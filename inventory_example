@@ -12,10 +12,15 @@
 
 # Desk8 has an integrated Intel GPU
 Desk8igp
+
 # Desk8oldGpu has an old nVidia Kepler GPU, must stay on R470 (CUDA 11.4)
-Desk8oldGpu						myGpu=nvidia myNDvr="470-dkms" myCuda=[ "cuda-11-4.x86_64" ]
-# Desk9gpu has a nVidia Maxwell GPU, can use R570
-Desk9gpu		ansible_ssh_user=otheradm	myGpu=nvidia
+Desk8oldGpu    myGpu=nvidia    myNDvr="470-dkms"    myCuda=[ "cuda-11-4.x86_64" ]
+
+# Desk9gpu has a nVidia Maxwell GPU, can use R580 (CUDA 13.0) for DC-TLS or R610 (CUDA 13.3)
+Desk9gpu       myGpu=nvidia    myNDvr="580-dkms"    myCuda=["cuda-12-9.x86_64" , "cuda-13-0.x86_64"]
+
+# Desk9tur has a nVidia Turing GPU, can use default R600 series and CUDA support
+Desk9tur       myGpu=nvidia
 
 [PROD_desk:vars]
 ansible_ssh_user=ansadmin
@@ -30,8 +35,8 @@ myRole=desk
 ###	TEST_desk (TEST Desktops)
 [TEST_desk]
 
-# Desk9test has a nVidia Turing GPU, can use Open Source R570 driver (use same CUDA as latest)
-Desk9test						myGpu=nvidia myNDvr="570-open"
+# Desk9test has a nVidia Turing GPU, can use default R600 series and CUDA support
+Desk9test       myGpu=nvidia
 
 [TEST_desk:vars]
 ansible_ssh_user=test9adm
