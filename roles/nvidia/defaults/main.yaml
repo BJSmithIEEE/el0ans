@@ -8,7 +8,7 @@
 
 ###     nVidia driver - this should be DKMS and a DataCenter certified driver release
 # SEE:  https://docs.nvidia.com/datacenter/tesla/index.html
-# CUR:  As of 2025Q3, this is R580 (580-dkms) w/CUDA 13.0
+# CUR:  As of 2026Q4, this is R620 (620-open) w/CUDA 13.5
 
 ###     COMMON (to all EL)
 
@@ -20,13 +20,13 @@ defSWelX_nvidia_deps:
 
 # nVidia CUDA releases -- use latest DC certified minor releases + final previous release
 defSWelX_nvidia_cuda:  
-  - cuda-11-8.x86_64    # Final CUDA 11 release
+# OLD #  - cuda-11-8.x86_64    # Final CUDA 11 release
 # DC #  - cuda-12-0.x86_64        # R525 (DataCenter Certified) - initial CUDA 12 release
 # DC #  - cuda-12-2.x86_64        # R535 (DataCenter Certified) - Long Term Stable
 # DC #  - cuda-12-4.x86_64        # R550 (DataCenter Certified)
 # DC #  - cuda-12-8.x86_64    # R570 (DataCenter Certified) - 2025Q2
   - cuda-12-9.x86_64    # Final CUDA 12 release
-  - cuda-13-0.x86_64    # R580 (DataCenter Certified) - 2025Q3
+  - cuda-13-5.x86_64    # R620 (DataCenter Certified) - 2026W4
 
 # nVidia dependencies Software
 defSWelX_nvidia_apis:  
@@ -51,7 +51,8 @@ defSWelX_nvidia_apis:
 
 ###     RHEL9
 
-defSWel9_nvidia_dvr:  580-dkms
+defSWel9_nvidia_dvr:  620-open
+# 2026Q3 # defSWel9_nvidia_dvr:  580-dkms
 # 2025Q1 # defSWel9_nvidia_dvr:  550-dkms
 # 2025Q2 # defSWel9_nvidia_dvr:  570-dkms
 
@@ -64,7 +65,8 @@ defSWel9_nvidia_apis:  "{{ defSWelX_nvidia_apis }}"
 
 ###     RHEL8
 
-defSWel8_nvidia_dvr:  580-dkms
+# defSWel8_nvidia_dvr:  620-open
+# 2026Q3 # defSWel8_nvidia_dvr:  580-dkms
 # 2025Q1 # defSWel8_nvidia_dvr:  550-dkms
 # 2025Q2 # defSWel8_nvidia_dvr:  570-dkms
 
