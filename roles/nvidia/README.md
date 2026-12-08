@@ -34,8 +34,8 @@ The following Table breaks down the Data Center certified Long Term Support (DC-
 | R550 | ~~2025 Apr~~ | 12.x (12.4) | 7 8 9 | Yes | final **RHEL7** driver, first `open` driver to be fully functional |
 | Legacy **R580** | **2028 Jun** **[LTS]** | 13.x (**13.0**) | **8 9 10** | **Yes** | first **RHEL10** driver, final Data Center / Long Term Support (LTS) for **Maxwell/Pascal** |
 | R595 | 2027 Mar | 13.x (13.2) | 8 9 10 | Yes | final 500 series driver |
-| R610 | 2027 Jun | 13.x (13.3) | 8 9 10 | Yes | final *proprietary* driver (`610-dkms`), final **Maxwell/Pascal** support (but not DC/LTS) |
-| **R620** | **2029 Sep** **LTS** | 13.x (**13.5**) | **8 9 10** | **Yes** | min **Turing**, solely *open* driver (`620-open` only) |
+| R610 | 2027 Jun | 13.x (13.3) | 8 9 10 | - | final *proprietary* driver (`610-dkms`), final **Maxwell/Pascal** support (but not DC/LTS) |
+| **R620** | **2029 Sep** **[LTS]** | 13.x (**13.5**) | **8 9 10** | **Yes** | min **Turing**, solely *open* driver (`620-open` only) |
 
 > **TIP:**  This is a highly modified and greatly augmented table from the official NVIDIA Data Center Documentation maintained here:  https://docs.nvidia.com/datacenter/tesla/drivers/latest/supported-drivers-and-cuda-toolkit-versions.html
 
@@ -62,8 +62,8 @@ The following Table breaks down GPU-Hardware against Legacy and Latest Drivers (
 | ---:|:-------- |:----------------------:|:--------:|:--------:|:--------:|:--------:|
 | GFxxx | **Fermi** | GTX5xx, NVS3xx(some) | **min: Fermi** | -  | -  | -  |
 | GKxxx | **Kepler** | GTX6xx/7xx, Kx0xx/x1xx | supported | **min: Keper** | - | - |
-| GMxxx | **Maxwell** | GTX9xx, Kx2xx, Mx0xx, NVS5xx | supported | supported | **min: Maxwell** | R610-dkms only |
-| GPxxx | **Pascal** | GTX10x0, Px0xx/x2xx | **max: Pascal** | supported | supported | R610-dkms only |
+| GMxxx | **Maxwell** | GTX9xx, Kx2xx, Mx0xx, NVS5xx | supported | supported | **min: Maxwell** | - (`610-dkms` only) |
+| GPxxx | **Pascal** | GTX10x0, Px0xx/x2xx | **max: Pascal** | supported | supported |  - (`610-dkms` only) |
 | TUxxx | **Turing** | GTX16x0, RTX20xx RTXx000 | - | supported | supported | **min: Turing** |
 | GAxxx | **Ampere** | RTX30xx, RTXAx000 | - | **max: Ampere** | supported | supported | 
 | ADxxx | **Ada** | RTX40xx, RTXx500-Ada | - | - | supported | supported | 
